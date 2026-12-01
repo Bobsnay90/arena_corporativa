@@ -1,0 +1,101 @@
+/* Arena Corporativa V0.6.2 — group-stage interface */
+.competition-format-banner{
+  display:flex;align-items:center;justify-content:space-between;gap:18px;
+  padding:18px 21px;margin:0 0 17px;border:1px solid #3a5148;border-radius:11px;
+  background:linear-gradient(110deg,rgba(34,65,49,.72),rgba(14,28,34,.96) 72%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.035);
+}
+.competition-format-banner h3{font-size:16px;margin-bottom:6px}
+.competition-format-banner p{font-size:12px;max-width:760px}
+.competition-format-tag,.group-count{
+  display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;
+  border:1px solid #52634f;border-radius:999px;padding:7px 11px;
+  color:#f1d89e;background:#1a3027;font-size:9px;font-weight:850;letter-spacing:.12em;
+}
+.group-prerequisite,.group-empty-state,.direct-final-panel{
+  min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;gap:12px;padding:clamp(22px,4vw,42px);
+  background:radial-gradient(ellipse at 50% 0%,rgba(194,157,79,.09),transparent 55%),linear-gradient(145deg,#14252b,#0d1a20);
+}
+.group-prerequisite{display:grid;grid-template-columns:74px minmax(0,1fr);align-items:center;text-align:left;gap:22px}
+.group-prerequisite>div:last-child{min-width:0}
+.group-prerequisite h3,.group-empty-state h3,.direct-final-panel h3{font-size:clamp(21px,2.6vw,28px);margin:2px 0 9px}
+.group-prerequisite p,.group-empty-state p,.direct-final-panel p{max-width:690px;font-size:13px;line-height:1.65}
+.group-prerequisite-icon{
+  width:66px;height:66px;display:grid;place-items:center;border-radius:18px;
+  color:var(--gold);background:linear-gradient(145deg,#274536,#142a25);
+  border:1px solid #4a6853;box-shadow:0 12px 30px #0003;
+}
+.group-prerequisite-icon svg{width:29px;height:29px}
+.group-progress{display:flex;justify-content:space-between;gap:12px;margin-top:20px;color:var(--muted);font-size:9px;font-weight:800;letter-spacing:.12em}
+.group-progress b{color:var(--gold);font-size:11px;letter-spacing:.04em}
+.group-prerequisite .progress{max-width:520px}
+.group-empty-state .group-prerequisite-icon{margin-bottom:4px}
+.group-format-summary{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;width:min(100%,590px);margin:12px 0;
+}
+.group-format-summary>div{
+  display:grid;gap:5px;padding:12px 15px;border:1px solid #2e4247;border-radius:9px;
+  background:rgba(5,15,19,.38);text-align:left;
+}
+.group-format-summary small{font-size:9px;letter-spacing:.13em;font-weight:800}
+.group-format-summary b{color:var(--gold);font-size:19px;line-height:1.2}
+.group-overview{margin-bottom:16px}
+.group-admin-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:17px}
+.group-admin-actions>span{font-size:11px;color:var(--muted)}
+.competition-group-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.competition-group-card{
+  min-width:0;padding:19px;border-radius:11px;border:1px solid #30464a;
+  background:linear-gradient(145deg,#14252b,#0e1b21);box-shadow:0 12px 28px #0002;
+  border-top:2px solid var(--gold);
+}
+.competition-group-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:13px;border-bottom:1px solid var(--line)}
+.competition-group-head .kicker{margin-bottom:4px}
+.competition-group-head h3{font-size:21px}
+.group-count{font-size:9px;padding:6px 9px}
+.competition-group-teams{display:grid;gap:8px;padding-top:12px}
+.group-team-row{
+  display:grid;grid-template-columns:minmax(0,1fr) auto minmax(125px,.75fr);
+  align-items:center;gap:12px;padding:10px;border:1px solid #263b40;border-radius:8px;
+  background:rgba(6,17,21,.55);min-width:0;
+}
+.group-team-identity{display:flex;align-items:center;gap:11px;min-width:0}
+.group-team-identity .crest{width:42px;height:48px;font-size:17px;flex-shrink:0}
+.group-team-copy{display:grid;gap:3px;min-width:0}
+.group-team-copy b{font-size:12px;overflow-wrap:anywhere}
+.group-team-copy small{font-size:10px}
+.group-team-average{display:grid;gap:3px;text-align:center;white-space:nowrap}
+.group-team-average small{font-size:8px;letter-spacing:.1em}
+.group-team-average b{color:var(--gold);font-size:13px}
+.group-move-control{display:grid;gap:4px;min-width:0}
+.group-move-control span{font-size:8px;color:var(--muted);font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.group-move-control select{min-height:37px;padding:7px 30px 7px 9px;font-size:10px}
+.direct-final-teams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:min(100%,600px);margin:12px 0}
+.direct-final-team{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  padding:20px 12px;border:1px solid #354c48;border-radius:10px;
+  background:linear-gradient(145deg,#1a3028,#0d1b20);min-width:0;text-align:center;
+}
+.direct-final-team .crest{width:62px;height:70px}
+.direct-final-team b{font-size:13px;overflow-wrap:anywhere}
+.group-readiness{display:flex;align-items:center;justify-content:center;gap:8px;color:#d9bd7c;font-size:11px;margin-top:5px}
+.group-readiness .status-dot{width:7px;height:7px;border-radius:50%;background:#c49b50;box-shadow:0 0 10px #c49b5066}
+.group-readiness.ready{color:#72d5a1}
+.group-readiness.ready .status-dot{background:#4dc28a;box-shadow:0 0 10px #4dc28a88}
+@media(max-width:900px){
+  .competition-group-grid{grid-template-columns:1fr}
+  .group-team-row{grid-template-columns:minmax(0,1fr) auto}
+  .group-move-control{grid-column:1/-1}
+}
+@media(max-width:600px){
+  .competition-format-banner{align-items:flex-start;flex-direction:column}
+  .group-prerequisite{grid-template-columns:1fr;text-align:center}
+  .group-prerequisite-icon{margin:auto}
+  .group-format-summary{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .group-format-summary>div{padding:10px 8px}
+  .group-format-summary b{font-size:15px}
+  .group-team-row{grid-template-columns:minmax(0,1fr)}
+  .group-team-average{text-align:left;display:flex;align-items:center;gap:8px}
+  .direct-final-teams{gap:8px}
+  .direct-final-team{padding:14px 8px}
+}
