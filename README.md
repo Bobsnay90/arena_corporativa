@@ -1,3 +1,41 @@
+# Arena Corporativa — V0.6.5 | Campeonato ao vivo, artilharia e histórico
+
+## Novidades da V0.6.5
+- O menu Campeonato agora tem confrontos funcionais: geração automática de partidas em turno único para cada grupo e final direta quando existem duas equipes.
+- A Organização pode salvar o placar de cada partida, registrar gols por equipe, jogador e minuto, finalizar ou reabrir partidas e desfazer um gol lançado incorretamente.
+- Cada gol registrado incrementa o placar automaticamente. A classificação e a artilharia são recalculadas no mesmo salvamento. A edição manual do placar altera a classificação; para creditar um goleador, registre também o evento do gol.
+- A classificação usa o formato da referência enviada: POS, EQUIPE, PTS, J, V, E, D, GP, GC e SG. Há uma tabela separada para cada grupo, com todos os grupos exibidos na aba Grupos.
+- A aba Artilharia apresenta os goleadores e a quantidade de gols, disponível também para o Torcedor.
+- A aba Histórico permite consultar campeonatos encerrados, suas equipes, grupos, classificação final, resultados de todas as partidas, eventos de gols e artilharia. O histórico arquiva todas as partidas geradas nesta versão; o módulo Mata-mata continua como etapa futura do projeto.
+- Ao encerrar um campeonato, a Arena salva automaticamente um arquivo histórico compacto. O histórico mantém até 20 edições e não armazena notas técnicas, fotos ou escudos dos atletas.
+- Após o encerramento, a Organização pode preparar uma nova edição. Jogadores e equipes são preservados; sorteio, grupos e partidas são reiniciados, sem apagar o histórico.
+- A projeção pública do Supabase recebe placares e eventos de gols, permitindo que o Torcedor acompanhe as atualizações via Realtime e consulta periódica.
+
+## Atualização do Supabase — obrigatória para modo conectado
+1. Faça backup do banco e teste primeiro em um projeto de homologação.
+2. No SQL Editor do Supabase, execute **uma única vez** `database/migration_v065.sql`, após a migração V0.6.3 já aplicada.
+3. A migração adiciona o histórico ao documento oficial, publica os eventos de gols e atualiza as regras de gravação para permitir arquivar campeonatos e preparar novas edições sem desbloquear um campeonato encerrado.
+4. Não execute novamente `database/setup.sql`, `migration_v061.sql` ou `migration_v063.sql`.
+5. Preserve seu `js/cloud-config.js` atual, publique os arquivos V0.6.5 e valide primeiro com atletas e resultados fictícios.
+
+A migração SQL não foi executada em um Supabase real neste ambiente. Os testes de integração usam um SDK simulado; a aplicação real da migração, as políticas RLS e o Realtime precisam ser homologados no projeto Supabase.
+
+## Testes da entrega
+- `node --check` nos arquivos JavaScript.
+- `node tests/test_championship.js`: geração de confrontos, classificação, artilharia, arquivo histórico e preparação de nova edição.
+- `python tests/test_championship_browser.py`: placares, gols, classificação, artilharia, histórico e nova edição em navegador local e Supabase simulado.
+- Os testes anteriores de sorteio, grupos, ciclo de vida, navegador e integração simulada também foram executados.
+
+## Estrutura relevante
+- `js/store.js`: partidas, classificação, artilharia e snapshots históricos.
+- `js/views.js`: confrontos, tabelas de grupo, artilharia e consulta do histórico.
+- `js/app.js`: registro de placares e gols, encerramento e nova edição.
+- `js/cloud.js`: sincronização dos novos dados oficiais.
+- `database/migration_v065.sql`: atualização incremental do Supabase.
+- `tests/`: testes de lógica e navegador.
+
+---
+
 # Arena Corporativa — V0.6.2 | Grupos e integração Supabase
 
 A URL e a chave publicável fornecidas permanecem em `js/cloud-config.js`. A base Supabase já recebeu a migração V0.6.1. Não execute novamente `database/setup.sql` nem a migração. Os arquivos de configuração anteriores estão preservados no ZIP V0.4. Não há senhas ou chaves secretas nesta entrega.
@@ -99,3 +137,27 @@ A migração SQL V0.6.1 precisa estar aplicada antes de publicar esta versão. O
 - `node tests/test_competition.js`: regras de 2 a 16 equipes, distribuição sem duplicidade e diferença máxima de uma equipe entre grupos.
 - `python tests/test_browser.py`: fluxos locais e Supabase simulado; inclui final direta com 2 equipes, geração de 2 grupos com 5 equipes, movimentação manual e leitura pública dos grupos.
 - Esses testes automatizados usam ambiente local ou Supabase simulado. Não substituem a validação final desta nova versão no projeto Supabase real.
+
+---
+
+# V0.6.3 — Gestão de atletas e ciclo do campeonato
+
+## Atualização de um projeto existente (V0.6.2 + migração V0.6.1 aplicada)
+1. Faça backup JSON na Organização e, se possível, backup do banco e da mídia. Guarde uma cópia da versão atual do repositório. O backup JSON contém referências de fotos, não os arquivos de mídia.
+2. Feche as abas da Arena nas versões antigas e interrompa gravações durante a atualização.
+3. No SQL Editor do Supabase, execute **somente** `database/migration_v063.sql` uma vez. Não execute novamente `database/setup.sql` nem V0.6.1. O script é transacional e preserva os dados atuais. O resultado deve apresentar o mesmo estado em ambas as projeções e revisões iguais.
+4. Copie os arquivos da atualização para as mesmas pastas do repositório local, mantendo `js/cloud-config.js` e os assets originais. Os arquivos fornecidos têm como base o ZIP V0.6.2; compare antes de sobrescrever caso tenha mudanças próprias.
+5. Teste localmente via Live Server do VS Code, ou `python -m http.server 8000` na raiz do projeto. Depois publique via GitHub. Recarregue com Ctrl+F5. Após a migração, clientes antigos não podem gravar; use a V0.6.3.
+
+## Regras
+- Organização pode editar nome e substituir fotografia antes e depois do sorteio, sem desfazer a convocação. Excluir um atleta após o sorteio exige confirmação e invalida a convocação, grupos, confrontos e mata-mata derivados.
+- Alterar quantidade (2 a 16 equipes) exige confirmação; mantém os atletas e avaliações, conserva equipes não removidas e descarta a convocação e fases derivadas. Refazer o sorteio usa distribuição por quantidade (diferença máxima 1) e busca reduzir a diferença de médias técnicas por trocas locais. Não é garantia de ótimo global.
+- Se estiver em andamento sem resultados registrados, a alteração estrutural volta à preparação. Com placares registrados, não é permitido refazer o sorteio ou alterar a composição nesta versão. Nome e foto continuam editáveis até o encerramento.
+- Iniciar exige todos os atletas avaliados e sorteio oficial completo, com equipes válidas, não vazias. Encerrar é possível inclusive durante a preparação ou sorteio incompleto; não cria campeão artificialmente. Estado encerrado preserva os dados e impede gravações oficiais pela RPC. Não há reabertura nesta versão. Ambos os perfis podem consultar os dados finais e usar o sorteio rápido independente.
+- Foto ampliada: clique na miniatura, feche com X, Esc ou clique fora. A troca/exclusão de foto do cadastro não elimina o arquivo antigo do bucket público; limpeza de mídia é uma tarefa administrativa separada. Não publique fotos sem autorização.
+- Data de início/encerramento registrada com o relógio do navegador. O estado é persistido no Supabase e publicado aos torcedores. A geração de confrontos e lançamento de placares ainda são etapas futuras, como na V0.6.2.
+- A migração rejeita gravações sem o novo campo `lifecycle` (clientes antigos) e mantém as permissões RLS existentes. A função SQL precisa ser homologada no Supabase real antes da publicação. Os testes simulados não validam o SQL nem o armazenamento real.
+
+## Testes realizados
+- `node --check` em todos os JS; `node tests/test_balance.js`; `node tests/test_competition.js`; `node tests/test_lifecycle.js` (28 combinações de sorteio oficial).
+- `python tests/test_browser.py` e `python tests/test_lifecycle_browser.py` em Chromium, com armazenamento local e SDK Supabase simulado.

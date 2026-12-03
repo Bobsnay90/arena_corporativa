@@ -2,13 +2,16 @@
 const cfg=window.ARENA_CLOUD||{};
 const cloudEnabled=Boolean(cfg.url||cfg.publishableKey);
 let cloudClient=null, cloudRevision=-1, cloudCommitted=null, cloudPending=false, cloudChannel=null, cloudPoll=null, cloudSession=0;
-const officialKeys=['name','players','teams','draw','settings','groups','matches','knockout'];
+const officialKeys=['name','players','teams','draw','settings','lifecycle','groups','matches','knockout','history'];
 const officialSnapshot=()=>JSON.parse(JSON.stringify(Object.fromEntries(officialKeys.map(k=>[k,state[k]]))));
 function applyOfficial(doc){
   const fallback=competitionDefaults();
   for(const k of officialKeys){
-    if(k==='settings')state[k]=doc[k]&&typeof doc[k]==='object'?{...fallback.settings,...doc[k],points:{...fallback.settings.points,...(doc[k].points||{})},tiebreakers:Array.isArray(doc[k].tiebreakers)?doc[k].tiebreakers:fallback.settings.tiebreakers}:fallback.settings;
-    else if(k==='groups'||k==='matches')state[k]=Array.isArray(doc[k])?doc[k]:[];
+    if(k==='lifecycle')state[k]=normalizeLifecycle(doc[k]);
+    else if(k==='settings')state[k]=doc[k]&&typeof doc[k]==='object'?{...fallback.settings,...doc[k],points:{...fallback.settings.points,...(doc[k].points||{})},tiebreakers:Array.isArray(doc[k].tiebreakers)?doc[k].tiebreakers:fallback.settings.tiebreakers}:fallback.settings;
+    else if(k==='groups')state[k]=Array.isArray(doc[k])?doc[k]:[];
+    else if(k==='matches')state[k]=Array.isArray(doc[k])?doc[k].map(m=>({...m,goals:Array.isArray(m.goals)?m.goals:[],status:m.status||((m.homeScore!=null&&m.awayScore!=null)?'finished':'scheduled')})):[];
+    else if(k==='history')state[k]=Array.isArray(doc[k])?doc[k]:[];
     else if(k==='knockout')state[k]=doc[k]&&typeof doc[k]==='object'?{rounds:Array.isArray(doc[k].rounds)?doc[k].rounds:[],championTeamId:doc[k].championTeamId??null}:fallback.knockout;
     else state[k]=doc[k]??(k==='draw'?null:doc[k]);
   }

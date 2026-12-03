@@ -1,4 +1,4 @@
-/* Arena Corporativa V0.6.2 — group-stage interface */
+/* Arena Corporativa V0.6.5 — championship interface */
 .competition-format-banner{
   display:flex;align-items:center;justify-content:space-between;gap:18px;
   padding:18px 21px;margin:0 0 17px;border:1px solid #3a5148;border-radius:11px;
@@ -98,4 +98,220 @@
   .group-team-average{text-align:left;display:flex;align-items:center;gap:8px}
   .direct-final-teams{gap:8px}
   .direct-final-team{padding:14px 8px}
+}
+
+
+/* V0.6.4 — modos de revelação e auditoria do equilíbrio técnico */
+.draw-mode-grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:16px 0;
+}
+.draw-mode-card{
+  display:flex;flex-direction:column;align-items:flex-start;gap:9px;min-width:0;
+  padding:18px;border:1px solid #30464a;border-radius:11px;
+  background:linear-gradient(145deg,#14252b,#0e1b21);box-shadow:0 12px 28px #0002;
+}
+.draw-mode-card.featured{
+  border-color:#927b4b;
+  background:linear-gradient(145deg,rgba(55,79,58,.88),rgba(14,29,31,.98));
+  box-shadow:inset 0 1px 0 #f1d89e18,0 12px 28px #0003;
+}
+.draw-mode-card h3{font-size:17px;line-height:1.3;margin:0}
+.draw-mode-card p{font-size:11px;line-height:1.6;flex:1}
+.draw-mode-card .kicker{color:var(--gold)}
+.draw-mode-card .actions,.draw-mode-card button{width:100%}
+.draw-mode-grid-compact .draw-mode-card{padding:15px}
+.draw-auto-live{
+  display:flex;align-items:center;gap:12px;margin:16px 0;padding:14px 17px;
+  border:1px solid #4a6853;border-radius:10px;background:linear-gradient(100deg,#1b382b,#12252a);
+}
+.draw-auto-live>div{display:grid;gap:4px}
+.draw-auto-live b{font-size:10px;letter-spacing:.12em;color:#a7e1b9}
+.draw-auto-live small{font-size:11px;color:var(--muted)}
+.draw-live-dot{
+  width:10px;height:10px;flex:0 0 auto;border-radius:50%;background:#69d49b;
+  box-shadow:0 0 0 5px #69d49b20,0 0 16px #69d49b88;animation:drawPulse 1.4s ease-in-out infinite;
+}
+@keyframes drawPulse{50%{opacity:.45;transform:scale(.82)}}
+.draw-auto-countdown{
+  margin:14px 0 0;padding:9px 12px;border:1px solid #4b6552;border-radius:8px;
+  color:#d9bd7c;background:#193126;font-size:9px;font-weight:850;letter-spacing:.12em;
+}
+.draw-complete-note,.draw-balance-pending{
+  margin:16px 0;padding:17px 19px;border:1px solid #385647;border-radius:10px;
+  background:linear-gradient(110deg,#183428,#11242a);
+}
+.draw-complete-note p,.draw-balance-pending p{font-size:12px;margin-top:8px}
+.draw-balance-panel{margin-top:16px}
+.draw-balance-summary{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:15px 0;
+}
+.draw-balance-summary>div{
+  display:grid;gap:5px;padding:13px 15px;border:1px solid #30464a;border-radius:9px;
+  background:rgba(5,15,19,.38);
+}
+.draw-balance-summary small{font-size:9px;letter-spacing:.12em;font-weight:800;color:var(--muted)}
+.draw-balance-summary b{font-size:22px;color:var(--gold)}
+.draw-balance-summary em{font-size:12px;font-style:normal}
+.draw-balance-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.draw-balance-card{
+  min-width:0;padding:14px;border:1px solid #2e4247;border-radius:9px;
+  background:linear-gradient(145deg,#14252b,#0e1b21);
+}
+.draw-balance-team{display:flex;align-items:center;gap:10px;min-width:0}
+.draw-balance-team .crest{width:38px;height:44px;flex:0 0 auto}
+.draw-balance-team>div{display:grid;gap:3px;min-width:0}
+.draw-balance-team b{font-size:12px;overflow-wrap:anywhere}
+.draw-balance-team small,.draw-balance-total{font-size:10px;color:var(--muted)}
+.draw-balance-average{display:flex;align-items:baseline;gap:5px;margin:13px 0 8px}
+.draw-balance-average b{font-size:25px;color:var(--gold);font-variant-numeric:tabular-nums}
+.draw-balance-average span{font-size:10px;color:var(--muted)}
+.draw-balance-meter{height:7px;overflow:hidden;border-radius:99px;background:#26383d}
+.draw-balance-meter i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#8b7545,#e1c47d)}
+.draw-balance-total{display:block;margin-top:8px}
+@media(max-width:900px){.draw-mode-grid{grid-template-columns:1fr 1fr}.draw-mode-card:last-child{grid-column:1/-1}}
+@media(max-width:600px){
+  .draw-mode-grid{grid-template-columns:1fr}
+  .draw-mode-card:last-child{grid-column:auto}
+  .draw-balance-grid{grid-template-columns:1fr}
+  .draw-balance-summary{grid-template-columns:1fr 1fr}
+  .draw-balance-summary>div{padding:11px}
+  .draw-balance-summary b{font-size:19px}
+}
+
+.draw-prerequisite-note{margin:0 0 14px;padding:10px 13px;border-left:2px solid var(--gold);background:rgba(194,157,79,.07);color:var(--muted);font-size:11px;line-height:1.55}
+
+
+/* V0.6.5 — partidas, placares ao vivo, classificação, artilharia e histórico */
+.matches-empty,.match-overview,.history-intro,.history-detail-head,.scorers-intro{
+  margin-bottom:16px;background:radial-gradient(ellipse at 0 0,rgba(194,157,79,.09),transparent 52%),linear-gradient(145deg,#14252b,#0e1b21);
+}
+.matches-empty{padding:clamp(22px,4vw,36px)}
+.matches-empty h3,.match-overview h3,.history-intro h3,.history-detail-head h3,.scorers-intro h3{font-size:clamp(20px,2.5vw,26px);margin:5px 0 8px}
+.matches-empty p,.match-overview p,.history-intro p,.scorers-intro p{font-size:12px;line-height:1.65;max-width:720px}
+.match-overview{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px 20px}
+.match-overview-stats{display:flex;gap:9px;flex:0 0 auto}
+.match-overview-stats>span{min-width:70px;display:grid;gap:4px;text-align:center;padding:10px;border:1px solid #30464a;border-radius:9px;background:#08151966}
+.match-overview-stats b{font-size:20px;color:var(--gold);font-variant-numeric:tabular-nums}
+.match-overview-stats small{font-size:8px;letter-spacing:.12em;color:var(--muted);font-weight:850}
+.match-list{display:grid;gap:14px}
+.match-card{
+  min-width:0;padding:17px;border:1px solid #30464a;border-radius:11px;
+  background:linear-gradient(145deg,#14252b,#0e1b21);box-shadow:0 12px 28px #0002;
+}
+.match-card.match-live{border-color:#4d795b;box-shadow:inset 0 1px 0 #7fd39b18,0 12px 28px #0002}
+.match-card-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.match-stage{font-size:9px;letter-spacing:.14em;font-weight:900;color:var(--gold)}
+.match-status{font-size:8px;letter-spacing:.12em;font-weight:900;border:1px solid #3c4b50;border-radius:99px;padding:6px 9px;color:var(--muted)}
+.match-status.status-live{color:#a9e4ba;border-color:#4a7958;background:#183729}
+.match-status.status-finished{color:#e8d5a4;border-color:#806c42;background:#302a1b}
+.match-scoreboard{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:15px;padding:18px 8px}
+.match-side{display:flex;align-items:center;gap:10px;min-width:0}
+.match-side:last-child{flex-direction:row-reverse;text-align:right}
+.match-side b{font-size:12px;overflow-wrap:anywhere}
+.match-crest .crest{width:37px;height:43px;flex:0 0 auto}
+.match-score{display:flex;align-items:center;gap:13px;font-size:clamp(27px,4vw,37px);font-weight:950;letter-spacing:.03em;color:#f4e4bd;font-variant-numeric:tabular-nums}
+.match-score span{font-size:13px;color:var(--muted)}
+.match-score-form{display:flex;align-items:end;justify-content:center;gap:10px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.match-score-form label{display:grid;gap:5px;min-width:0}
+.match-score-form label span{font-size:8px;letter-spacing:.1em;font-weight:850;color:var(--muted);max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.match-score-form input{width:76px;text-align:center;font-size:18px;font-weight:900}
+.match-score-form> b{padding:0 0 11px;color:var(--muted)}
+.match-score-form button{min-height:39px;font-size:9px}
+.match-goal-form{display:grid;grid-template-columns:minmax(120px,.8fr) minmax(170px,1.5fr) 72px auto;align-items:end;gap:9px;padding:13px 0}
+.match-goal-form label{display:grid;gap:5px;min-width:0}
+.match-goal-form label>span,.match-goal-form label{font-size:8px;letter-spacing:.09em;font-weight:850;color:var(--muted)}
+.match-goal-form select,.match-goal-form input{width:100%;min-width:0;font-size:11px;letter-spacing:normal;font-weight:600}
+.match-goal-form button{min-height:39px;font-size:9px;white-space:nowrap}
+.match-events{border-top:1px solid var(--line);padding-top:11px}
+.match-events-head{display:flex;justify-content:space-between;gap:10px;margin-bottom:7px}
+.match-events-head b,.match-events-head span{font-size:8px;letter-spacing:.12em;font-weight:900;color:var(--muted)}
+.match-goal-timeline{display:grid;gap:5px}
+.match-goal-row{display:flex;align-items:center;gap:9px;min-height:34px;padding:5px 8px;border-radius:7px;background:#07151955}
+.goal-minute{width:35px;color:var(--gold);font-size:10px;font-weight:900}
+.goal-player{display:grid;gap:2px;flex:1;min-width:0}
+.goal-player b{font-size:10px}
+.goal-player small{font-size:8px;color:var(--muted)}
+.goal-remove{width:25px;height:25px;padding:0;color:#e5a2a2;border:1px solid #694747;border-radius:50%}
+.match-no-goals{font-size:10px;color:var(--muted);padding:5px 0}
+.match-card-actions{display:flex;justify-content:flex-end;margin-top:10px}
+.match-card-actions button{font-size:9px}
+.standings-intro,.history-section-title{margin:17px 0 12px}
+.standings-intro h3,.history-section-title h3{font-size:20px;margin:5px 0}
+.standings-intro p{font-size:11px;color:var(--muted)}
+.standings-list{display:grid;gap:15px}
+.standings-panel{min-width:0;overflow:hidden;border:1px solid #4b4b39;border-top:2px solid #c8a85d;border-radius:10px;background:linear-gradient(145deg,#101b1d,#0b1417);box-shadow:0 12px 28px #0002}
+.standings-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 17px;background:linear-gradient(100deg,#1c3028,#111d20);border-bottom:1px solid #6c6040}
+.standings-title h3{font-size:18px;margin:3px 0 0}
+.standings-title .kicker{color:#d8bd78}
+.standings-legend{font-size:8px;letter-spacing:.09em;color:var(--muted);text-align:right}
+.standings-scroll{width:100%;overflow-x:auto}
+.standings-table{width:100%;border-collapse:collapse;white-space:nowrap;font-variant-numeric:tabular-nums}
+.standings-table th{padding:11px 9px;color:#c9b985;font-size:8px;letter-spacing:.11em;font-weight:900;text-align:center;border-bottom:1px solid #75643d;background:#0d1719}
+.standings-table td{padding:10px 9px;text-align:center;font-size:10px;border-bottom:1px solid #293538;color:#d7dadd}
+.standings-table tbody tr:last-child td{border-bottom:0}
+.standings-table tbody tr.leader{background:linear-gradient(90deg,#a88a3a18,#a88a3a08)}
+.standings-table .team-col{text-align:left;min-width:160px}
+.standings-team{display:flex;align-items:center;gap:8px;min-width:0}
+.standings-team .crest{width:25px;height:29px;flex:0 0 auto}
+.standings-team b{font-size:10px;overflow:hidden;text-overflow:ellipsis}
+.position-cell{font-weight:950;color:#e4c777!important}
+.points-cell{font-weight:950;color:#f3dfab!important;font-size:12px!important}
+.positive-diff{color:#9bd5a9!important}
+.negative-diff{color:#e39a9a!important}
+.scorers-intro{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 20px}
+.scorer-total{display:grid;justify-items:center;gap:4px;padding:10px 16px;border:1px solid #75643d;border-radius:9px;background:#a88a3a12;flex:0 0 auto}
+.scorer-total b{font-size:27px;color:var(--gold)}
+.scorer-total small{font-size:8px;letter-spacing:.12em;color:var(--muted);font-weight:900}
+.scorer-table .team-col{min-width:130px}
+.history-intro{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:20px}
+.history-count{display:grid;justify-items:center;gap:4px;padding:10px 15px;border:1px solid #75643d;border-radius:9px;background:#a88a3a12;flex:0 0 auto}
+.history-count b{font-size:26px;color:var(--gold)}
+.history-count small{font-size:8px;letter-spacing:.12em;color:var(--muted);font-weight:900}
+.history-list{display:grid;gap:12px}
+.history-card{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:17px;border:1px solid #30464a;border-left:3px solid #b89a56;border-radius:10px;background:linear-gradient(145deg,#14252b,#0e1b21)}
+.history-card-main{min-width:0}
+.history-card h3{font-size:17px;margin:6px 0 9px;overflow-wrap:anywhere}
+.history-card .kicker{font-size:8px;color:var(--gold)}
+.history-card-meta{display:flex;flex-wrap:wrap;gap:8px 14px}
+.history-card-meta span{font-size:8px;color:var(--muted);letter-spacing:.08em;font-weight:850}
+.history-winner{margin-top:8px;font-size:10px;color:#e8d5a4;font-weight:850}
+.history-card-action{flex:0 0 auto}
+.history-card-action button{font-size:9px}
+.history-detail-head{padding:18px;margin-bottom:16px}
+.history-detail-actions{display:flex;justify-content:flex-end;margin-bottom:10px}
+.history-meta{display:flex;flex-wrap:wrap;gap:9px 17px;margin-top:13px}
+.history-meta span{display:grid;gap:4px;font-size:8px;color:var(--muted);letter-spacing:.1em}
+.history-meta b{font-size:10px;color:#e4e6e6;letter-spacing:normal}
+.history-champion{display:flex;align-items:center;gap:12px;margin-top:15px;padding:12px;border:1px solid #806c42;border-radius:8px;background:#302a1b}
+.history-champion span{font-size:9px;letter-spacing:.1em;color:#e6ca80;font-weight:900}
+.history-champion b{font-size:14px;color:#fff0c5}
+@media(max-width:850px){
+  .match-overview,.scorers-intro,.history-intro{align-items:flex-start;flex-direction:column}
+  .match-overview-stats{width:100%}
+  .match-overview-stats>span{flex:1}
+  .match-goal-form{grid-template-columns:1fr 1fr 70px}
+  .match-goal-form button{grid-column:1/-1;width:100%}
+}
+@media(max-width:600px){
+  .competition-group-grid{grid-template-columns:1fr}
+  .match-card{padding:12px}
+  .match-scoreboard{gap:6px;padding:15px 0}
+  .match-side{flex-direction:column;align-items:flex-start;gap:5px}
+  .match-side:last-child{align-items:flex-end}
+  .match-side b{font-size:9px}
+  .match-crest .crest{width:29px;height:34px}
+  .match-score{gap:8px;font-size:27px}
+  .match-score-form{gap:7px}
+  .match-score-form input{width:60px}
+  .match-score-form button{font-size:8px;padding:8px}
+  .match-goal-form{grid-template-columns:1fr 1fr}
+  .goal-minute-field{grid-column:1}
+  .match-goal-form button{grid-column:2;align-self:end}
+  .standings-title{align-items:flex-start;flex-direction:column}
+  .standings-legend{text-align:left}
+  .standings-table th,.standings-table td{padding:9px 7px}
+  .standings-table .team-col{min-width:145px}
+  .history-card{align-items:flex-start;flex-direction:column}
+  .history-card-action,.history-card-action button{width:100%}
+  .history-meta{display:grid;grid-template-columns:1fr 1fr}
 }
