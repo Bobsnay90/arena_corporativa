@@ -1,3 +1,53 @@
+# Arena Corporativa V0.6.8 — regras configuradas dentro do Sorteio oficial
+
+## Alteração da V0.6.8
+- A configuração de regras foi retirada da aba Preparação.
+- Na aba **Arena de sorteio > Sorteio oficial**, a Organização encontra o botão **CONFIGURAR REGRAS** logo abaixo do banner da cerimônia e antes dos modos de sorteio.
+- O botão abre uma tela própria de configuração, dentro da mesma aba. Depois de validar ou ajustar as escolhas, **SALVAR E VOLTAR AO SORTEIO** retorna aos controles para iniciar o sorteio manual, automático ou instantâneo.
+- As regras continuam privadas na sessão da Organização. Os jogadores direcionados permanecem na ordem aleatória original de revelação, misturados aos demais; somente a atribuição de equipe é ajustada. Não há marcação de capitão, jogador fixo ou distribuição especial na apresentação pública.
+- O botão não aparece para Torcedores, após o sorteio começar ou quando a competição não está na fase de preparação.
+- Não há migração SQL nova. Requer a migração V0.6.5 já aplicada no Supabase.
+- Testes de navegador cobrem a localização do botão, abertura/retorno, persistência das escolhas durante a navegação, os três modos de sorteio e a ausência das regras na visualização do Torcedor.
+
+## Atualização
+Preserve seu `js/cloud-config.js`, imagens e personalizações locais. Faça backup, substitua os arquivos do projeto pelos arquivos desta versão e teste primeiro em homologação. Não execute novamente os SQLs anteriores. A validação automatizada usa Supabase simulado e não substitui o teste no projeto Supabase real.
+
+Arquivos alterados nesta versão: `js/adjustment.js`, `js/views.js`, `js/app.js`, `css/competition.css`, `README.md` e `tests/test_adjustment_browser.py`.
+
+---
+
+# Histórico V0.6.7 — Regras antes do sorteio
+
+- Na V0.6.7, as regras opcionais apareciam na aba Preparação e Sorteio oficial. A V0.6.8 concentra a configuração exclusivamente em Sorteio oficial.
+- Fixe jogadores, separe capitães e distribua os atletas de 1 estrela. Valide se quiser; todos os três modos validam e aplicam as regras antes da primeira revelação. Sem regras, o sorteio original é usado.
+- As regras permanecem apenas na sessão do Organizador, inclusive ao navegar entre as abas. São descartadas ao concluir a preparação da fila, sair ou recarregar a página. A fila final é salva normalmente no Supabase, sem marcações de regras. Para mudar a distribuição já sorteada, use o reinício de sorteio existente, se permitido.
+- Resultado e Elencos exibem os atletas revelados com fotos clicáveis (iniciais quando não há foto). O perfil Torcedor não exibe avaliação, estrelas ou regras do campeonato oficial. O sorteio rápido independente mantém a avaliação que o próprio usuário informa.
+- Não há migração SQL nova: requer a migração V0.6.5 já aplicada. Preserve cloud-config.js e personalizações locais; não rode scripts antigos.
+- Teste primeiro em homologação. O SDK simulado não substitui a validação no Supabase real.
+
+---
+
+# Histórico V0.6.6 — Ajuste opcional de elencos
+
+## Como usar
+- Conclua o sorteio oficial (manual, automático ou instantâneo).
+- Em Arena de Sorteio > Resultado, abra AJUSTAR ELENCOS > CONFIGURAR REGRAS DE DISTRIBUIÇÃO.
+- Escolha TIME FIXO para qualquer jogador, marque até tantos capitães quanto equipes e/ou ative DISTRIBUIR JOGADORES DE 1 ESTRELA. As três regras são opcionais e podem ser combinadas.
+- Gere a prévia. Ela apresenta as médias antes e depois, os jogadores movidos e todos os novos elencos. Se as restrições forem incompatíveis, a Arena informa o conflito sem gravar alterações.
+- Confirme para publicar os novos elencos no Supabase. O sorteio permanece concluído e a ordem original de revelação é mantida. Se houver grupos já montados, eles serão limpos (com confirmação) para redistribuição posterior. O ajuste fica bloqueado após o início do campeonato e quando existem partidas.
+- Com a regra de 1 estrela ativa, a quantidade desses atletas por equipe difere no máximo em um. Se a quantidade de jogadores de 1 estrela for igual à quantidade de equipes, haverá exatamente um por equipe.
+- A marcação de capitão e de time fixo vale para a operação atual de ajuste; não é cargo oficial permanente nem regra gravada para outros sorteios. Para outro ajuste, selecione novamente as restrições. Somente a distribuição confirmada fica salva. O torcedor não recebe as opções de ajuste nem as avaliações individuais na projeção pública existente.
+- O algoritmo resolve primeiro a viabilidade das restrições e a diferença máxima de um atleta por equipe, depois busca melhorar as médias técnicas com várias distribuições e trocas. A minimização das diferenças técnicas é heurística, não uma garantia de ótimo global; restrições podem piorar o equilíbrio e a prévia informa isso. Nenhuma mudança é aplicada sem confirmação.
+
+## Atualização
+Esta versão usa o mesmo formato `draw.index` e `draw.queue` da V0.6.5, sem nova migração SQL. A migração V0.6.5 deve estar instalada no Supabase. Preserve seu `js/cloud-config.js` atual e qualquer personalização feita diretamente no GitHub/VS Code (inclusive imagens). Faça backup, substitua os arquivos e teste antes de publicar. Base: ZIP completo V0.6.5, não uma cópia verificada do repositório remoto.
+
+Arquivos alterados: `index.html`, `js/views.js`, `js/app.js`, `css/competition.css`; novo `js/adjustment.js` e testes `tests/test_adjustment.js`, `tests/test_adjustment_browser.py`. O código de sorteio original e as funções SQL existentes não foram modificados.
+
+Testes novos: `node tests/test_adjustment.js`; `python tests/test_adjustment_browser.py`. A integração remota real não foi testada; o teste de navegador usa Supabase simulado e modo local.
+
+---
+
 # Arena Corporativa — V0.6.5 | Campeonato ao vivo, artilharia e histórico
 
 ## Novidades da V0.6.5

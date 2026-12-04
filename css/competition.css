@@ -315,3 +315,33 @@
   .history-card-action,.history-card-action button{width:100%}
   .history-meta{display:grid;grid-template-columns:1fr 1fr}
 }
+
+/* V0.6.6 — ajustes opcionais após o sorteio */
+.adjust-panel{margin-top:16px;min-width:0;border-top:2px solid var(--gold)}
+.adjust-panel h3{margin:4px 0 8px}.adjust-panel p{font-size:12px;line-height:1.6}.adjust-details{margin-top:16px}.adjust-details summary{cursor:pointer;padding:12px 14px;border:1px solid #5d573d;border-radius:8px;color:var(--gold);font-weight:800;font-size:11px;letter-spacing:.06em;background:#142822}.adjust-details form{display:grid;gap:12px;margin-top:14px}.adjust-rule{display:flex;gap:10px;align-items:center;border:1px solid #40594a;background:#182e27;padding:12px;border-radius:8px}.adjust-rule span{display:grid;gap:4px}.adjust-rule b{font-size:11px}.adjust-rule small,.adjust-note{font-size:10px;color:var(--muted)}.adjust-panel input[type=checkbox]{appearance:auto;accent-color:#c6a861;width:18px;height:18px;flex:0 0 auto;cursor:pointer}.adjust-table-wrap{max-height:380px;overflow:auto;border:1px solid #30464a;border-radius:8px}.adjust-table{border-collapse:collapse;width:100%;min-width:550px;text-align:left}.adjust-table th{position:sticky;top:0;background:#172c28;color:var(--gold);font-size:10px;z-index:1}.adjust-table th,.adjust-table td{padding:9px;border-bottom:1px solid #314147}.adjust-table td{font-size:11px}.adjust-table td:nth-child(3){text-align:center}.adjust-table td small{display:block;color:var(--gold);margin-top:4px}.adjust-table select{width:100%;min-width:125px;font-size:11px}.adjust-table tr[hidden]{display:none}.adjust-preview{border-top:1px solid #6e6140;padding-top:16px}.adjust-preview>p{margin:10px 0}.adjust-roster{display:grid;gap:4px;max-height:280px;overflow:auto;margin:10px 0}.adjust-roster>div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px;padding:6px;border-bottom:1px solid #30464a;font-size:10px}.adjust-roster span{color:var(--gold)}.adjust-error{border-left:3px solid #e09b92;padding:12px;background:#402727;color:#ffcebf}.adjust-preview>small{display:block;margin-top:10px;line-height:1.5}.adjust-panel .actions{flex-wrap:wrap}
+@media(max-width:600px){.adjust-panel .panel-head{align-items:flex-start;flex-wrap:wrap}.adjust-panel .actions button{width:100%}.adjust-table-wrap{max-height:330px}}
+
+/* V0.6.7 — regras antes da convocação e elencos com fotos */
+.draw-rule-fields{border:0;padding:0;margin:0;min-width:0;display:grid;gap:12px}.pre-draw-rules th:nth-child(2),.pre-draw-rules td:nth-child(2){text-align:center}.pre-draw-rules td:nth-child(3){text-align:left}.rule-player{display:flex;align-items:center;gap:9px}.rule-player .avatar{width:36px;height:36px;object-fit:cover;flex-shrink:0}.draw-roster-results{margin:18px 0}.draw-roster-results .panel-head{margin-bottom:12px}.draw-roster-player .avatar{width:44px;height:44px;object-fit:cover}.adjust-panel form>small{font-size:10px;color:var(--muted);line-height:1.5}.adjust-panel+.draw-mode-grid{margin-top:16px}
+
+
+/* V0.6.8 — configuração de regras acessada dentro da tela Sorteio oficial */
+.draw-rules-entry{margin:16px 0;display:flex;align-items:center;justify-content:space-between;gap:18px;border:1px solid #6e6140;background:linear-gradient(110deg,#172a25,#102025);box-shadow:inset 3px 0 0 var(--gold)}
+.draw-rules-entry h3{margin:5px 0 6px}
+.draw-rules-entry p{font-size:12px;line-height:1.6;max-width:760px;margin:0 0 7px}
+.draw-rules-entry small{font-size:10px;letter-spacing:.08em;color:var(--gold);font-weight:800}
+.draw-rules-entry button{min-width:210px;white-space:nowrap;border-color:#8b7544;color:#f2d58b}
+.adjust-settings-view{margin:0;min-height:360px}
+.adjust-settings-view .panel-head{align-items:flex-start}
+.adjust-settings-view .panel-head h3{font-size:20px}
+.adjust-settings-view form{display:grid;gap:14px;margin-top:18px}
+.adjust-settings-view .adjust-table-wrap{max-height:min(48vh,520px)}
+.adjust-settings-actions{align-items:stretch}
+.adjust-settings-actions .adjust-return{margin-left:auto}
+@media(max-width:700px){
+  .draw-rules-entry{align-items:stretch;flex-direction:column}
+  .draw-rules-entry button{width:100%;min-width:0}
+  .adjust-settings-actions{flex-direction:column}
+  .adjust-settings-actions button{width:100%}
+  .adjust-settings-actions .adjust-return{margin-left:0}
+}

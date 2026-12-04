@@ -28,8 +28,10 @@ async function prepareOfficialDraw(){
     toast('Confira o número de atletas, avaliações e nomes distintos das equipes.');return false;
   }
   const previous=state.draw;
-  try{state.draw=createDraw()}catch(err){toast(err.message||'Não foi possível equilibrar as equipes.');return false}
-  if(!await saveOfficial()){state.draw=previous;return false}
+  try{state.draw=plannedOfficialDraw()}catch(err){toast(err.message||'Não foi possível equilibrar as equipes.');return false}
+  if(!await saveOfficial()){if(!cloudEnabled)state.draw=previous;return false}
+  resetDrawRules();
+  drawRulesScreenOpen=false;
   return true;
 }
 function waitAutoReveal(ms){
@@ -102,6 +104,7 @@ async function action(a,el){
   if(a==='quick-edit'){document.querySelector('.quick-builder')?.scrollIntoView({behavior:'smooth',block:'start'});document.querySelector('[data-quick-name]')?.focus({preventScroll:true});return}
   if(role!=='admin')return;
   if(cupEnded()&&!['csv','backup','template','cup-new'].includes(a))return toast('Campeonato encerrado. Dados oficiais preservados.');
+  if(a.startsWith('adjust-')){await handleAdjustmentAction(a);return}
   if(a==='edit-player'){openPlayerEditor(el);return}
   if(a==='cup-start'){if(!canStartCup())return toast('Conclua todas as avaliações e o sorteio oficial.');if(!confirm('Iniciar o campeonato agora?'))return;state.lifecycle={status:'active',startedAt:new Date().toISOString(),endedAt:null};if(await saveOfficial()){render();toast('Campeonato iniciado.')}return;}
   if(a==='cup-end'){
@@ -163,7 +166,7 @@ async function action(a,el){
 }case 'backup':download('arena-backup.json',JSON.stringify(cloudEnabled?officialSnapshot():state,null,2),'application/json');break}}
 document.addEventListener('input',e=>{if(e.target.id==='playerSearch')applyPlayerFilters();if(e.target.dataset.quickName){const p=state.quickDraft.find(p=>p.id===e.target.dataset.quickName);if(p){p.name=e.target.value;state.quickResult=null;$('quickResult')?.remove();const count=state.quickDraft.filter(x=>x.name.trim()).length;if($('quickPlayerCount'))$('quickPlayerCount').textContent=`${count} cadastrados`;saveQuick()}}});
 document.addEventListener('click',async e=>{if(cloudPending)return;const r=e.target.closest('[data-role]');if(r){role=r.dataset.role;document.querySelectorAll('[data-role]').forEach(x=>x.classList.toggle('selected',x===r));updateLogin();return}const g=e.target.closest('[data-go]');if(g){navigate(g.dataset.go,Number(g.dataset.gotab||0));return}const t=e.target.closest('[data-tab]');if(t){navigate(current,Number(t.dataset.tab));return}const b=e.target.closest('[data-action]');if(b){action(b.dataset.action,b);return}const quickRate=e.target.closest('[data-quick-rate]');if(quickRate){const p=state.quickDraft.find(x=>x.id===quickRate.dataset.id);if(p){p.rating=Number(quickRate.dataset.quickRate);state.quickResult=null;$('quickResult')?.remove();const row=quickRate.closest('[data-quick-row]');row.querySelectorAll('[data-quick-rate]').forEach(x=>{const on=Number(x.dataset.quickRate)<=p.rating;x.classList.toggle('on',on);x.setAttribute('aria-pressed',String(Number(x.dataset.quickRate)===p.rating))});const label=row.querySelector('[data-quick-rating-label]');if(label)label.textContent=`${p.rating} de 5 estrelas`;saveQuick()}return}const rate=e.target.closest('[data-rate]');if(rate&&role==='admin'&&!state.draw&&!cupEnded()){const p=state.players.find(x=>x.id===rate.dataset.id);if(p){p.rating=Number(rate.dataset.rate);if(!await saveOfficial())return;render()}}if(e.target.id==='closeReveal')closeReveal()});
-$('enter').onclick=()=>cloudEnabled?startCloud():enter();updateLogin();$('logout').onclick=async()=>{if(busy||cloudPending)return;if(cloudEnabled){cloudPending=true;try{await stopCloud()}finally{cloudPending=false}};$('app').hidden=true;$('login').hidden=false};$('mobile').onclick=()=>{$('sidebar').classList.toggle('open');$('mobile').setAttribute('aria-expanded',String($('sidebar').classList.contains('open')))};$('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){toast('Tela cheia indisponível neste navegador.')}};
+$('enter').onclick=()=>cloudEnabled?startCloud():enter();updateLogin();$('logout').onclick=async()=>{if(busy||cloudPending||autoDrawRunning)return;resetDrawRules();drawRulesScreenOpen=false;if(cloudEnabled){cloudPending=true;try{await stopCloud()}finally{cloudPending=false}};$('app').hidden=true;$('login').hidden=false};$('mobile').onclick=()=>{$('sidebar').classList.toggle('open');$('mobile').setAttribute('aria-expanded',String($('sidebar').classList.contains('open')))};$('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){toast('Tela cheia indisponível neste navegador.')}};
 document.addEventListener('keydown',e=>{if($('photoDialog').open||$('playerDialog').open)return;if(!$('overlay').hidden){if(e.key==='Escape'){if(autoDrawRunning)stopAutoDraw();else closeReveal()}if(e.key==='Tab'){e.preventDefault();const close=$('closeReveal');if(close)close.focus()}}else if(e.key==='Escape'){$('sidebar').classList.remove('open');$('mobile').setAttribute('aria-expanded','false')}});
 document.addEventListener('submit',async e=>{e.preventDefault();if(role!=='admin'||cloudPending||cupEnded())return;const f=e.target;
 if(f.matches('[data-score-form]')){
@@ -217,3 +220,7 @@ function openPlayerEditor(el){if(role!=='admin'||cupEnded())return;const p=state
 function openPhoto(el){const p=state.players.find(p=>p.id===el.dataset.id);const src=p&&officialImage(p.photo);if(!src)return;const d=$('photoDialog');$('photoDialogTitle').textContent=p.name;$('photoLarge').src=src;$('photoLarge').alt='Fotografia de '+p.name;d.showModal();}
 $('photoDialog').addEventListener('click',e=>{if(e.target===$('photoDialog'))$('photoDialog').close()});
 $('photoDialog').addEventListener('close',()=>{$('photoLarge').removeAttribute('src')});
+
+// Invalidate previews on rule changes; search only filters visible rows.
+document.addEventListener('change',e=>{const f=e.target.closest('#adjustForm');if(f&&e.target.id!=='adjustSearch')clearAdjustmentPreview(f);});
+document.addEventListener('input',e=>{if(e.target.id==='adjustSearch'){const q=e.target.value.trim().toLocaleLowerCase('pt-BR');document.querySelectorAll('[data-adjust-row]').forEach(row=>row.hidden=!row.dataset.name.includes(q));}});
